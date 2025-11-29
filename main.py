@@ -271,5 +271,18 @@ def all_messages(message):
     else:
         bot.send_message(message.chat.id, "ℹ️ Iltimos, faqat kodni yuboring (raqam).")
 
+from flask import Flask
+import threading
+app = Flask(__name__)
 
-bot.polling()
+@app.route("/", methods=["GET"])
+def home():
+    return "salom bot ishlayapti", 200
+
+def run_bot():
+    bot.polling(non_stop=True)
+
+if __name__ == "__main__":
+    threading.Thread(target=run_bot).start()
+    app.run(host="0.0.0.0", port=5000, debug=False)
+
